@@ -1,4 +1,4 @@
-name: Deploy Text File to GCP VM
+name: Deploy Text File to GCP VMM
 
 on: 
   push: 
