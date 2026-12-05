@@ -20,7 +20,8 @@ jobs:
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
           script: |
-            mkdir -p ~/app-deploy
-            echo "Deployed from main at $(date)" > ~/app-deploy/status.txt
-            echo "Latest commit: ${{ github.sha }}" >> ~/app-deploy/status.txt
-            cat ~/app-deploy/status.txt
+            set -e
+            cd ~/app-deploy/project
+            git fetch origin
+            git reset --hard origin/main
+            ls -la
